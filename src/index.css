@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-dimension='crimson-cyan'] {
+  --sv-bg: #090a10;
+  --sv-panel: rgba(17, 19, 32, 0.94);
+  --sv-surface: #0e111d;
+  --sv-chip: rgba(7, 9, 16, 0.9);
+  --sv-text: #f8fafc;
+  --sv-muted: #e2e8f0;
+  --sv-subtle: #94a3b8;
+  --sv-border: rgba(248, 250, 252, 0.88);
+  --sv-border-soft: rgba(248, 250, 252, 0.2);
+  --sv-primary: #e62429;
+  --sv-secondary: #00e5ff;
+  --sv-accent: #ffe600;
+  --sv-on-accent: #090a10;
+  --sv-highlight-bg: rgba(255, 230, 0, 0.16);
+  --sv-highlight-text: #fef08a;
+  --sv-dot: rgba(255, 255, 255, 0.07);
+}
+
+[data-dimension='ivory-crimson'] {
+  --sv-bg: #f6f3ea;
+  --sv-panel: rgba(255, 255, 255, 0.96);
+  --sv-surface: #efeadd;
+  --sv-chip: #f8f6f0;
+  --sv-text: #0f172a;
+  --sv-muted: #1e293b;
+  --sv-subtle: #475569;
+  --sv-border: #0f172a;
+  --sv-border-soft: rgba(15, 23, 42, 0.18);
+  --sv-primary: #dc2626;
+  --sv-secondary: #1d4ed8;
+  --sv-accent: #facc15;
+  --sv-on-accent: #0f172a;
+  --sv-highlight-bg: rgba(250, 204, 21, 0.38);
+  --sv-highlight-text: #0f172a;
+  --sv-dot: rgba(15, 23, 42, 0.07);
+}
+
+[data-dimension='cobalt-gold'] {
+  --sv-bg: #071124;
+  --sv-panel: rgba(12, 26, 54, 0.95);
+  --sv-surface: #0b1936;
+  --sv-chip: rgba(6, 15, 34, 0.92);
+  --sv-text: #f8fafc;
+  --sv-muted: #e0f2fe;
+  --sv-subtle: #93c5fd;
+  --sv-border: rgba(224, 242, 254, 0.88);
+  --sv-border-soft: rgba(147, 197, 253, 0.24);
+  --sv-primary: #2563eb;
+  --sv-secondary: #38bdf8;
+  --sv-accent: #fbbf24;
+  --sv-on-accent: #071124;
+  --sv-highlight-bg: rgba(251, 191, 36, 0.19);
+  --sv-highlight-text: #fde68a;
+  --sv-dot: rgba(147, 197, 253, 0.08);
+}
+
+[data-dimension='emerald-amber'] {
+  --sv-bg: #061512;
+  --sv-panel: rgba(10, 30, 26, 0.95);
+  --sv-surface: #09201b;
+  --sv-chip: rgba(5, 18, 15, 0.92);
+  --sv-text: #f0fdf4;
+  --sv-muted: #dcfce7;
+  --sv-subtle: #6ee7b7;
+  --sv-border: rgba(220, 252, 231, 0.86);
+  --sv-border-soft: rgba(110, 231, 183, 0.24);
+  --sv-primary: #059669;
+  --sv-secondary: #2dd4bf;
+  --sv-accent: #fde047;
+  --sv-on-accent: #061512;
+  --sv-highlight-bg: rgba(45, 212, 191, 0.2);
+  --sv-highlight-text: #fef08a;
+  --sv-dot: rgba(110, 231, 183, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--sv-bg);
+  color: var(--sv-text);
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--sv-bg);
+  color: var(--sv-text);
+  font-family: 'Space Grotesk', sans-serif;
+  overflow-x: hidden;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--sv-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--sv-primary), var(--sv-secondary));
+  border-radius: 9999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle Editorial Ben-Day Halftone Pattern */
+.halftone-overlay {
+  background-image: radial-gradient(var(--sv-dot) 1.3px, transparent 1.3px);
+  background-size: 18px 18px;
+}
+
+/* Speedlines */
+.comic-speedlines {
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 16px,
+    var(--sv-dot) 16px,
+    var(--sv-dot) 17px
+  );
+}
+
+/* Crisp Chromatic Display Typography */
+.chromatic-title {
+  text-shadow:
+    -2.5px 1px 0px var(--sv-primary),
+    2.5px -1px 0px var(--sv-secondary);
+}
+
+[data-dimension='ivory-crimson'] .chromatic-title {
+  text-shadow:
+    -2px 2px 0px rgba(220, 38, 38, 0.28),
+    2px -1px 0px rgba(29, 78, 216, 0.22);
+}
+
+.chromatic-subtle {
+  text-shadow:
+    -1.2px 0px 0px var(--sv-primary),
+    1.2px 0px 0px var(--sv-secondary);
+}
+
+.surname-accent {
+  color: var(--sv-accent);
+}
+
+[data-dimension='ivory-crimson'] .surname-accent {
+  color: var(--sv-primary);
+}
+
+/* Scannable Important Line Highlighter */
+.sv-highlight {
+  background-color: var(--sv-highlight-bg);
+  color: var(--sv-highlight-text);
+  font-weight: 700;
+  padding: 0.08rem 0.42rem;
+  border-radius: 0.25rem;
+  border-bottom: 2px solid var(--sv-accent);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Comic / Editorial Panel Card */
+.comic-panel {
+  background: var(--sv-panel);
+  color: var(--sv-text);
+  border: 2px solid var(--sv-border);
+  box-shadow:
+    6px 6px 0px 0px var(--sv-primary),
+    -3px -3px 0px 0px var(--sv-secondary);
+  backdrop-filter: blur(10px);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    background-color 0.3s ease;
+}
+
+.comic-panel:hover {
+  border-color: var(--sv-primary);
+  box-shadow:
+    9px 9px 0px 0px var(--sv-primary),
+    -4px -4px 0px 0px var(--sv-secondary);
+}
+
+.comic-caption {
+  background: var(--sv-accent);
+  color: var(--sv-on-accent);
+  border: 2px solid #090a10;
+  box-shadow: 4px 4px 0px var(--sv-primary);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+@keyframes dimensionFlash {
+  0% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.dimension-flash {
+  animation: dimensionFlash 0.38s ease-out forwards;
+}
